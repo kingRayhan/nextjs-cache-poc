@@ -3,7 +3,7 @@ async function CachedForever() {
   console.log("📦 [CachedForever] Fetching with force-cache...");
 
   const res = await fetch("http://localhost:3000/api/time", {
-    cache: "force-cache", // This is the default - cache indefinitely
+    cache: "force-cache",
   });
   const data = await res.json();
 
