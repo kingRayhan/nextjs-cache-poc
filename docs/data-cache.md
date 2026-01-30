@@ -415,6 +415,78 @@ async function updateData() {
 }
 ```
 
+## Server Actions and Data Cache
+
+**Important**: Data Cache does NOT cache Server Action results. Server Actions are designed for mutations and always execute fresh.
+
+### What's NOT Cached
+
+```typescript
+"use server"
+
+export async function getUser() {
+  // ❌ This action is ALWAYS executed fresh
+  // The return value is NOT cached by Data Cache
+  return await db.user.findUnique({ where: { id: 1 } })
+}
+```
+
+Server Actions:
+- Are designed for **mutations** (create, update, delete)
+- Use **POST** requests under the hood
+- Execute **every time** they're called
+- Return values are **never cached**
+
+### What IS Cached
+
+`fetch` calls **inside** a Server Action still use the Data Cache:
+
+```typescript
+"use server"
+
+export async function getDataWithFetch() {
+  // ✅ This fetch IS cached (Data Cache applies)
+  const res = await fetch('https://api.example.com/data', {
+    next: { revalidate: 60 }
+  })
+  return res.json()
+}
+```
+
+### Comparison Table
+
+| Feature | Server Action Result | fetch() inside Action |
+|---------|---------------------|----------------------|
+| Data Cache | ❌ No | ✅ Yes |
+| Request Memoization | ❌ No (uses POST) | ❌ No (not in render tree) |
+| Executed on call | ✅ Always | Depends on cache settings |
+
+### Best Practice: Read vs Write
+
+Use the right tool for the job:
+
+```typescript
+// ✅ READ DATA: Use Server Components with fetch (cached)
+async function UserProfile() {
+  const res = await fetch('/api/user', {
+    next: { tags: ['user'] }  // Data Cache applies!
+  })
+  const user = await res.json()
+  return <div>{user.name}</div>
+}
+
+// ✅ WRITE DATA: Use Server Actions (not cached, then revalidate)
+"use server"
+export async function updateUser(formData: FormData) {
+  await db.user.update(...)
+  revalidateTag('user')  // Invalidate the cached data
+}
+```
+
+**Rule of thumb**:
+- **Read data** → Server Components with `fetch` (benefits from caching)
+- **Write data** → Server Actions (always fresh, then revalidate)
+
 ## Summary
 
 - **Data Cache** persists fetch results across requests and deployments
@@ -423,6 +495,7 @@ async function updateData() {
 - **Tag-based**: Manual refresh with `revalidateTag()`
 - **Path-based**: Refresh everything at a path with `revalidatePath()`
 - Works alongside Request Memoization (memoization deduplicates, then checks cache)
+- **Server Actions**: Return values are NOT cached, but `fetch` inside them IS cached
 - Test in production mode for accurate behavior
 
 ## Further Reading
