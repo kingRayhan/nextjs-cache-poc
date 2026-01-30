@@ -2,10 +2,10 @@
 async function Sidebar() {
   console.log("📦 [Component] Sidebar: Starting fetch...");
 
-  const res = await fetch("http://localhost:3000/api/user", {
+  const res = await fetch("http://localhost:3001/user", {
     cache: "no-store", // Disable data cache to focus on memoization
   });
-  const user = await res.json();
+  const data = await res.json();
 
   console.log("✅ [Component] Sidebar: Got response");
 
@@ -16,14 +16,15 @@ async function Sidebar() {
       </h3>
       <div className="flex items-center gap-2">
         <span className="rounded-full bg-purple-200 px-2 py-1 text-xs font-medium text-purple-800 dark:bg-purple-800 dark:text-purple-200">
-          {user.role}
+          {data.role}
         </span>
         <span className="text-purple-900 dark:text-purple-100">
-          {user.name}
+          {data.name}
         </span>
       </div>
       <p className="mt-2 text-xs text-purple-600 dark:text-purple-400">
-        API Request #{user.requestCount} at {user.timestamp}
+        API Request #{data._meta.requestCount} at{" "}
+        {data._meta.fetchedAtFormatted}
       </p>
     </div>
   );

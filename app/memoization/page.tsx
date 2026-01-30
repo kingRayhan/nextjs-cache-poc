@@ -2,6 +2,9 @@ import Header from "./components/Header";
 import Profile from "./components/Profile";
 import Sidebar from "./components/Sidebar";
 
+// Force dynamic rendering since we fetch from external API
+export const dynamic = "force-dynamic";
+
 export default function MemoizationDemo() {
   return (
     <div className="min-h-screen bg-zinc-50 p-8 dark:bg-zinc-950">

@@ -2,7 +2,7 @@
 async function CachedForever() {
   console.log("📦 [CachedForever] Fetching with force-cache...");
 
-  const res = await fetch("http://localhost:3000/api/time", {
+  const res = await fetch("http://localhost:3001/time", {
     cache: "force-cache",
   });
   const data = await res.json();
@@ -25,10 +25,10 @@ async function CachedForever() {
       </p>
       <div className="rounded bg-white p-3 font-mono text-sm dark:bg-blue-900">
         <p className="text-blue-900 dark:text-blue-100">
-          Time: <strong>{data.time}</strong>
+          Time: <strong>{data._meta.fetchedAtFormatted}</strong>
         </p>
         <p className="text-blue-600 dark:text-blue-400">
-          API Hit #{data.requestCount}
+          API Hit #{data._meta.requestCount}
         </p>
       </div>
     </div>

@@ -2,7 +2,7 @@
 async function TimeBased() {
   console.log("📦 [TimeBased] Fetching with revalidate: 10...");
 
-  const res = await fetch("http://localhost:3000/api/time", {
+  const res = await fetch("http://localhost:3001/time", {
     next: { revalidate: 10 }, // Revalidate every 10 seconds
   });
   const data = await res.json();
@@ -24,10 +24,10 @@ async function TimeBased() {
       </p>
       <div className="rounded bg-white p-3 font-mono text-sm dark:bg-amber-900">
         <p className="text-amber-900 dark:text-amber-100">
-          Time: <strong>{data.time}</strong>
+          Time: <strong>{data._meta.fetchedAtFormatted}</strong>
         </p>
         <p className="text-amber-600 dark:text-amber-400">
-          API Hit #{data.requestCount}
+          API Hit #{data._meta.requestCount}
         </p>
       </div>
     </div>

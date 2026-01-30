@@ -2,10 +2,10 @@
 async function Header() {
   console.log("📦 [Component] Header: Starting fetch...");
 
-  const res = await fetch("http://localhost:3000/api/user", {
+  const res = await fetch("http://localhost:3001/user", {
     cache: "no-store", // Disable data cache to focus on memoization
   });
-  const user = await res.json();
+  const data = await res.json();
 
   console.log("✅ [Component] Header: Got response");
 
@@ -16,16 +16,17 @@ async function Header() {
       </h3>
       <div className="flex items-center gap-3">
         <img
-          src={user.avatar}
-          alt={user.name}
+          src={data.avatar}
+          alt={data.name}
           className="h-10 w-10 rounded-full bg-white"
         />
         <span className="font-medium text-blue-900 dark:text-blue-100">
-          Welcome, {user.name}!
+          Welcome, {data.name}!
         </span>
       </div>
       <p className="mt-2 text-xs text-blue-600 dark:text-blue-400">
-        API Request #{user.requestCount} at {user.timestamp}
+        API Request #{data._meta.requestCount} at{" "}
+        {data._meta.fetchedAtFormatted}
       </p>
     </div>
   );

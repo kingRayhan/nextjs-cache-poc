@@ -2,7 +2,7 @@
 async function TagBased() {
   console.log("📦 [TagBased] Fetching with tags: ['time-data']...");
 
-  const res = await fetch("http://localhost:3000/api/time", {
+  const res = await fetch("http://localhost:3001/time", {
     next: { tags: ["time-data"] }, // Tag for on-demand revalidation
   });
   const data = await res.json();
@@ -25,10 +25,10 @@ async function TagBased() {
       </p>
       <div className="rounded bg-white p-3 font-mono text-sm dark:bg-purple-900">
         <p className="text-purple-900 dark:text-purple-100">
-          Time: <strong>{data.time}</strong>
+          Time: <strong>{data._meta.fetchedAtFormatted}</strong>
         </p>
         <p className="text-purple-600 dark:text-purple-400">
-          API Hit #{data.requestCount}
+          API Hit #{data._meta.requestCount}
         </p>
       </div>
     </div>

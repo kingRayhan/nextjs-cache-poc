@@ -2,7 +2,7 @@
 async function NoCache() {
   console.log("📦 [NoCache] Fetching with no-store...");
 
-  const res = await fetch("http://localhost:3000/api/time", {
+  const res = await fetch("http://localhost:3001/time", {
     cache: "no-store", // Never cache - always fetch fresh data
   });
   const data = await res.json();
@@ -24,10 +24,10 @@ async function NoCache() {
       </p>
       <div className="rounded bg-white p-3 font-mono text-sm dark:bg-red-900">
         <p className="text-red-900 dark:text-red-100">
-          Time: <strong>{data.time}</strong>
+          Time: <strong>{data._meta.fetchedAtFormatted}</strong>
         </p>
         <p className="text-red-600 dark:text-red-400">
-          API Hit #{data.requestCount}
+          API Hit #{data._meta.requestCount}
         </p>
       </div>
     </div>

@@ -1,0 +1,63 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "role": "Admin",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=John"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "role": "Editor",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jane"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "slug": "hello-world",
+      "title": "Hello World",
+      "content": "Welcome to my blog! This is the first post.",
+      "author": "John Doe",
+      "createdAt": "2024-01-15"
+    },
+    {
+      "id": 2,
+      "slug": "nextjs-caching",
+      "title": "Next.js Caching Guide",
+      "content": "Learn about the four caching layers in Next.js.",
+      "author": "Jane Smith",
+      "createdAt": "2024-01-20"
+    },
+    {
+      "id": 3,
+      "slug": "react-server-components",
+      "title": "React Server Components",
+      "content": "Server Components allow you to render on the server.",
+      "author": "John Doe",
+      "createdAt": "2024-01-25"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop Pro",
+      "price": 1299,
+      "stock": 50
+    },
+    {
+      "id": 2,
+      "name": "Wireless Mouse",
+      "price": 49,
+      "stock": 200
+    }
+  ],
+  "config": {
+    "siteName": "Next.js Caching Demo",
+    "theme": "dark",
+    "version": "1.0.0"
+  }
+}

@@ -2,10 +2,10 @@
 async function Profile() {
   console.log("📦 [Component] Profile: Starting fetch...");
 
-  const res = await fetch("http://localhost:3000/api/user", {
+  const res = await fetch("http://localhost:3001/user", {
     cache: "no-store", // Disable data cache to focus on memoization
   });
-  const user = await res.json();
+  const data = await res.json();
 
   console.log("✅ [Component] Profile: Got response");
 
@@ -16,14 +16,15 @@ async function Profile() {
       </h3>
       <div className="space-y-1">
         <p className="text-green-900 dark:text-green-100">
-          <span className="font-medium">Name:</span> {user.name}
+          <span className="font-medium">Name:</span> {data.name}
         </p>
         <p className="text-green-900 dark:text-green-100">
-          <span className="font-medium">Email:</span> {user.email}
+          <span className="font-medium">Email:</span> {data.email}
         </p>
       </div>
       <p className="mt-2 text-xs text-green-600 dark:text-green-400">
-        API Request #{user.requestCount} at {user.timestamp}
+        API Request #{data._meta.requestCount} at{" "}
+        {data._meta.fetchedAtFormatted}
       </p>
     </div>
   );
