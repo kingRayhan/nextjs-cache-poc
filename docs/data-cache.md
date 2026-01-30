@@ -147,16 +147,19 @@ import { revalidatePath } from 'next/cache'
 export async function updateUser() {
   // Update user in database...
   
-  // Revalidate the users page
-  revalidatePath('/users')
+  // Revalidate a specific page
+  await revalidatePath('/users', 'page')
   
   // Revalidate a specific user page
-  revalidatePath('/users/123')
+  await revalidatePath('/users/123', 'page')
   
-  // Revalidate all pages
-  revalidatePath('/', 'layout')
+  // Revalidate a layout and all pages below it
+  await revalidatePath('/', 'layout')
 }
 ```
+
+> **Next.js 16+**: `revalidatePath` requires a second argument.
+> Use `"page"` for a single page, `"layout"` for layout and all nested pages.
 
 #### revalidateTag()
 
@@ -172,12 +175,16 @@ export async function updateUser(userId: string) {
   // Update user in database...
   
   // Revalidate all fetches tagged with 'users'
-  revalidateTag('users')
+  // Second argument is the profile: "max" uses stale-while-revalidate
+  await revalidateTag('users', 'max')
   
   // Revalidate specific user's data
-  revalidateTag(`user-${userId}`)
+  await revalidateTag(`user-${userId}`, 'max')
 }
 ```
+
+> **Next.js 16+**: `revalidateTag` now requires a second argument (profile).
+> Use `"max"` for stale-while-revalidate semantics (recommended).
 
 ## Practical Examples
 
