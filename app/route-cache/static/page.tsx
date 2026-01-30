@@ -1,14 +1,14 @@
-import Link from "next/link"
+import Link from "next/link";
 
 // This page is STATIC - rendered at build time
 // No dynamic functions, no uncached fetches
 
 export default function StaticPage() {
   // This timestamp is captured at BUILD TIME
-  const buildTime = new Date().toISOString()
-  const buildTimeFormatted = new Date().toLocaleTimeString()
+  const buildTime = new Date().toISOString();
+  const buildTimeFormatted = new Date().toLocaleTimeString();
 
-  console.log(`[Static Page] Rendered at: ${buildTimeFormatted}`)
+  console.log(`[Static Page] Rendered at: ${buildTimeFormatted}`);
 
   return (
     <div className="min-h-screen bg-zinc-50 p-8 dark:bg-zinc-950">
@@ -17,8 +17,18 @@ export default function StaticPage() {
           href="/route-cache"
           className="mb-6 inline-flex items-center text-sm text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
         >
-          <svg className="mr-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          <svg
+            className="mr-1 h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
           Back to Full Route Cache Demo
         </Link>
@@ -45,7 +55,7 @@ export default function StaticPage() {
             </p>
           </div>
           <p className="mt-4 text-sm text-blue-700 dark:text-blue-300">
-            ☝️ This timestamp was captured at <strong>build time</strong>. 
+            ☝️ This timestamp was captured at <strong>build time</strong>.
             Refresh the page - it will NOT change!
           </p>
         </div>
@@ -58,15 +68,20 @@ export default function StaticPage() {
           <ul className="list-inside list-disc space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
             <li>No dynamic functions (cookies, headers, searchParams)</li>
             <li>No uncached fetch requests</li>
-            <li>No <code className="bg-zinc-100 px-1 dark:bg-zinc-800">export const dynamic = &apos;force-dynamic&apos;</code></li>
+            <li>
+              No{" "}
+              <code className="bg-zinc-100 px-1 dark:bg-zinc-800">
+                export const dynamic = &apos;force-dynamic&apos;
+              </code>
+            </li>
           </ul>
-          
+
           <div className="mt-4 rounded bg-zinc-100 p-3 dark:bg-zinc-800">
             <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
               Code that makes this static:
             </p>
             <pre className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
-{`// No special config needed!
+              {`// No special config needed!
 // Just avoid dynamic functions
 
 export default function StaticPage() {
@@ -91,5 +106,5 @@ export default function StaticPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

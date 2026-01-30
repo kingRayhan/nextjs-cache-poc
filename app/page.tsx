@@ -22,7 +22,7 @@ const demos = [
     description:
       "Understand how Next.js caches rendered HTML and RSC payload for static routes.",
     href: "/route-cache",
-    status: "coming",
+    status: "ready",
     color: "purple",
   },
   {

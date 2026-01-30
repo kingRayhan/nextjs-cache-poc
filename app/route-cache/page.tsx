@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "next/link";
 
 export default function RoutesCacheDemo() {
   return (
@@ -8,8 +8,18 @@ export default function RoutesCacheDemo() {
           href="/"
           className="mb-6 inline-flex items-center text-sm text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
         >
-          <svg className="mr-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          <svg
+            className="mr-1 h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
           Back to Home
         </Link>
@@ -31,8 +41,20 @@ export default function RoutesCacheDemo() {
             🔍 How to test:
           </h2>
           <ol className="list-inside list-decimal space-y-1 text-sm text-emerald-700 dark:text-emerald-300">
-            <li>Run <code className="bg-emerald-100 px-1 dark:bg-emerald-900">npm run build</code> - check the route indicators</li>
-            <li>Run <code className="bg-emerald-100 px-1 dark:bg-emerald-900">npm start</code> - start production server</li>
+            <li>
+              Run{" "}
+              <code className="bg-emerald-100 px-1 dark:bg-emerald-900">
+                npm run build
+              </code>{" "}
+              - check the route indicators
+            </li>
+            <li>
+              Run{" "}
+              <code className="bg-emerald-100 px-1 dark:bg-emerald-900">
+                npm start
+              </code>{" "}
+              - start production server
+            </li>
             <li>Visit each demo page and refresh multiple times</li>
             <li>Compare timestamps: static stays same, dynamic updates</li>
           </ol>
@@ -96,7 +118,8 @@ export default function RoutesCacheDemo() {
               </span>
             </div>
             <p className="text-sm text-amber-700 dark:text-amber-300">
-              Static but revalidates every 10 seconds. Refresh after 10s to see update.
+              Static but revalidates every 10 seconds. Refresh after 10s to see
+              update.
             </p>
             <code className="mt-2 block text-xs text-amber-600 dark:text-amber-400">
               export const revalidate = 10
@@ -133,19 +156,27 @@ export default function RoutesCacheDemo() {
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-3">
               <span className="w-6 text-center font-mono text-blue-600">○</span>
-              <span className="text-zinc-600 dark:text-zinc-400">Static - Pre-rendered as static HTML</span>
+              <span className="text-zinc-600 dark:text-zinc-400">
+                Static - Pre-rendered as static HTML
+              </span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="w-6 text-center font-mono text-purple-600">●</span>
-              <span className="text-zinc-600 dark:text-zinc-400">SSG - Pre-rendered with generateStaticParams</span>
+              <span className="w-6 text-center font-mono text-purple-600">
+                ●
+              </span>
+              <span className="text-zinc-600 dark:text-zinc-400">
+                SSG - Pre-rendered with generateStaticParams
+              </span>
             </div>
             <div className="flex items-center gap-3">
               <span className="w-6 text-center font-mono text-red-600">λ</span>
-              <span className="text-zinc-600 dark:text-zinc-400">Dynamic - Server-rendered on demand</span>
+              <span className="text-zinc-600 dark:text-zinc-400">
+                Dynamic - Server-rendered on demand
+              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
